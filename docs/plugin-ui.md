@@ -22,7 +22,17 @@ Set on `body.asp-app` and `.asp-app`:
 | `--asp-blue-wash` | `#E4E9F0` | `warn` pill |
 | `--asp-gold` | `#8C7226` | `info` |
 | `--asp-gold-wash` | `#F1EAD6` | `info` pill |
+| `--asp-gold-ink` | `#7A6320` | Text on gold wash (`info`, `site` pills), 4.8:1 |
+| `--asp-ink-hover` | `#39352E` | Primary button hover / focus fill |
+| `--asp-line-control` | `#8E897C` | Control borders (inputs, select, search, choice, toggle off), 3:1+ |
+| `--asp-red-hover` | `#962F25` | Danger button hover |
+| `--asp-focus` | `var(--asp-blue)` | Keyboard focus ring, 2px solid |
 | `--asp-radius` | `5px` | Buttons, frames |
+| `--asp-radius-pill` | `3px` | Pills, checkboxes |
+| `--asp-radius-tick` | `2px` | Severity tick, diff insert, progress |
+| `--asp-radius-track` | `10px` | Toggle track |
+| `--asp-shadow-knob` | `0 1px 2px rgba(0,0,0,.18)` | Toggle knob (the only shadow) |
+| `--asp-space-{4,10,12,14,16,22,24,28,32,40,44}` | px | The kit's repeated spacing values, named for new pieces |
 
 Type: IBM Plex Sans (UI), Fraunces (display / italic rule lines), IBM Plex Mono (counts, paths, pills, glossary).
 
@@ -47,8 +57,16 @@ Type: IBM Plex Sans (UI), Fraunces (display / italic rule lines), IBM Plex Mono 
 | Quiet action | `.asp-link` |
 | Toolbar | `.asp-toolbar` |
 | Field | `.asp-field` / `.asp-select` |
+| File upload | `.asp-field input[type="file"]` |
 | Search | `.asp-search` |
 | Empty state | `.asp-empty` |
+| Focus / disabled | `.asp-btn:focus-visible`, `.asp-btn:disabled` |
+| Secondary action | `.asp-btn--quiet` |
+| Destructive action | `.asp-btn--danger` | Pair with a confirming `.asp-choice.is-danger` |
+| Checkbox / radio | `.asp-choice` + `.asp-choice__text` / `.asp-choice__hint` |
+| Data table | `.asp-table-wrap` > `.asp-table`, `.is-num`, `.asp-table__mono` |
+| Long-running work | `.asp-progress` + native `<progress class="asp-progress__bar">` |
+| Fix preview | `.asp-diff` with `<del>`, `.asp-diff__arrow`, `<ins>` |
 
 ## Not this kit
 
