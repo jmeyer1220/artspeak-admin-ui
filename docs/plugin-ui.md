@@ -53,7 +53,7 @@ Type: IBM Plex Sans (UI), Fraunces (display / italic rule lines), IBM Plex Mono 
 | Toggle | `.asp-toggle` |
 | Lined textarea | `.asp-glossary` / `.asp-glossary--compact` | Compact is unlined (rule skip phrases) |
 | Finding | `.asp-finding` |
-| Primary action | `.asp-btn` |
+| Primary action | `.asp-btn` | `<button>` for actions; `<a class="asp-btn">` for navigation (e.g. Add new). Disable an anchor with `aria-disabled="true"` |
 | Quiet action | `.asp-link` |
 | Toolbar | `.asp-toolbar` |
 | Field | `.asp-field` / `.asp-select` |

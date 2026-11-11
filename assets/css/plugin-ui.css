@@ -815,6 +815,36 @@ body.asp-app .error {
 	color: var(--asp-paper-raised);
 }
 
+/*
+ * Anchors styled as buttons. The `.asp-app a { color: inherit }` reset (0,1,1)
+ * outranks the single-class .asp-btn rules (0,1,0), so <a class="asp-btn">
+ * rendered ink text on the ink fill. Restate each variant's text color for <a>.
+ */
+.asp-app a.asp-btn,
+.asp-app a.asp-btn:hover,
+.asp-app a.asp-btn:focus {
+	color: var(--asp-paper);
+}
+
+.asp-app a.asp-btn--quiet,
+.asp-app a.asp-btn--quiet:hover,
+.asp-app a.asp-btn--quiet:focus {
+	color: var(--asp-ink);
+}
+
+.asp-app a.asp-btn--danger,
+.asp-app a.asp-btn--danger:hover,
+.asp-app a.asp-btn--danger:focus {
+	color: var(--asp-paper-raised);
+}
+
+.asp-app a.asp-btn[aria-disabled="true"],
+.asp-app a.asp-btn[aria-disabled="true"]:hover,
+.asp-app a.asp-btn[aria-disabled="true"]:focus {
+	color: var(--asp-muted);
+	pointer-events: none;
+}
+
 /* ---------- Choice (checkbox / radio) ---------- */
 
 .asp-choice {
