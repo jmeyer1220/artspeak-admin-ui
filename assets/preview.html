@@ -136,7 +136,25 @@
         </div>
       </details>
 
-      <details class="asp-section" id="records" open>
+      <section class="asp-section-preview" aria-labelledby="pv-secret">
+          <h2 id="pv-secret">Secrets and confirmations</h2>
+          <div class="asp-field">
+            <label class="asp-field__label" for="pv-secret-input">API secret</label>
+            <span class="asp-field__hint" id="pv-secret-hint">Saved secrets are never shown. Leave blank to keep.</span>
+            <input type="password" class="asp-secret" id="pv-secret-input" value="" autocomplete="new-password" spellcheck="false" placeholder="Saved. Leave blank to keep." aria-describedby="pv-secret-hint" data-saved="1">
+          </div>
+          <button class="asp-btn asp-btn--danger" type="button" command="show-modal" commandfor="pv-dialog">Turn on cleanup</button>
+          <dialog class="asp-dialog is-danger" id="pv-dialog" closedby="closerequest" aria-labelledby="pv-dialog-title">
+            <h2 class="asp-dialog__title" id="pv-dialog-title">Turn on cleanup?</h2>
+            <p>Posts that no longer exist in the source are moved to the trash. Nothing is deleted.</p>
+            <div class="asp-dialog__actions">
+              <button class="asp-btn asp-btn--quiet" type="button" command="close" commandfor="pv-dialog" autofocus>Cancel</button>
+              <button class="asp-btn asp-btn--danger" type="button" command="close" commandfor="pv-dialog" value="confirm">Turn on cleanup</button>
+            </div>
+          </dialog>
+        </section>
+
+        <details class="asp-section" id="records" open>
         <summary class="asp-section__head">
           <span class="asp-section__chev" aria-hidden="true"></span>
           <h2>Records and progress</h2>

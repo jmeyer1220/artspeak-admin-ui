@@ -9,10 +9,10 @@ Open `assets/preview.html` in a browser to see every piece. Token and piece refe
 | Path | What |
 |------|------|
 | `assets/css/plugin-ui.css` | Tokens and pieces, scoped to `.asp-app` |
-| `assets/js/plugin-ui.js` | Live filter for rule lists (`#asp-rules-filter`) |
+| `assets/js/plugin-ui.js` | Live filter for rule lists (`#asp-rules-filter`); fallback for `command`/`commandfor` on dialogs in browsers without invoker commands |
 | `assets/preview.html` | Static preview of all pieces |
 | `ui/load.php` | Requires every PHP component |
-| `ui/components/*.php` | `Panel`, `Tabs`, `Tab`, `Section`, `FieldGroup`, `SelectField`, `TextField`, `ToggleField` |
+| `ui/components/*.php` | `Button`, `ChoiceField`, `Dialog`, `Diff`, `Progress`, `Table`, `Panel`, `Tabs`, `Tab`, `Section`, `FieldGroup`, `SelectField`, `TextField`, `ToggleField` |
 
 ## Use in a plugin
 
@@ -34,6 +34,14 @@ Assets load on admin pages whose hook contains `artspeak`. Override with the `ar
 - Change pieces here first, then re-copy into consuming plugins. Do not edit vendored copies.
 - If a piece is missing, add it here and to `plugin-ui.css`. Do not write one-off admin styles.
 - Each admin screen is its own `admin.php?page=` route with its own saves. The masthead is navigation, not a view switcher.
+
+## Secrets
+
+Use `TextField::render( array( 'type' => 'password', 'saved' => $has_secret, ... ) )`. It never prints a saved value (the value attribute is always empty); when `saved` is true the placeholder reads "Saved. Leave blank to keep." On save, call `TextField::keep_or_replace( $submitted, $existing, $clear )` so a blank submit keeps the secret.
+
+## Tests
+
+`php tests/render-test.php` (plain PHP, WordPress escaping functions stubbed).
 
 ## License
 

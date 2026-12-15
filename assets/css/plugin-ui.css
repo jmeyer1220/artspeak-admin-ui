@@ -368,6 +368,9 @@ body.asp-app .error {
 }
 
 .asp-field input[type="text"],
+.asp-field input[type="password"],
+.asp-field input[type="url"],
+.asp-field input[type="email"],
 .asp-rule__fields > input[type="text"] {
 	width: 100%;
 	font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
@@ -389,6 +392,9 @@ body.asp-app .error {
 }
 
 .asp-field input[type="text"]:focus,
+.asp-field input[type="password"]:focus,
+.asp-field input[type="url"]:focus,
+.asp-field input[type="email"]:focus,
 .asp-rule__fields > input[type="text"]:focus {
 	border-color: var(--asp-ink);
 	outline: none;
@@ -1016,6 +1022,61 @@ body.asp-app .error {
 
 .asp-progress__bar::-moz-progress-bar {
 	background: var(--asp-ink);
+}
+
+/* ---------- Secret (password) ---------- */
+
+.asp-field input.asp-secret {
+	font-family: "IBM Plex Mono", ui-monospace, monospace;
+	max-width: 420px;
+}
+
+.asp-field input.asp-secret[data-saved="1"]::placeholder {
+	color: var(--asp-muted);
+	font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+
+/* ---------- Dialog (native <dialog>, confirmations) ---------- */
+
+.asp-dialog {
+	max-width: min(480px, calc(100vw - var(--asp-space-32)));
+	padding: var(--asp-space-24) var(--asp-space-28);
+	color: var(--asp-ink);
+	background: var(--asp-paper-raised);
+	border: 1px solid var(--asp-line-strong);
+	border-radius: var(--asp-radius);
+	font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+	font-size: 13.5px;
+}
+
+.asp-dialog::backdrop {
+	background: rgba(33, 31, 28, 0.4);
+	overflow: hidden;
+	overscroll-behavior: contain;
+}
+
+.asp-dialog.is-danger {
+	border-top: 3px solid var(--asp-red);
+}
+
+.asp-dialog__title {
+	margin: 0 0 var(--asp-space-12);
+	font-family: Fraunces, Georgia, serif;
+	font-size: 19px;
+	font-weight: 500;
+	line-height: 1.3;
+}
+
+.asp-dialog__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: var(--asp-space-10);
+	margin-top: var(--asp-space-22);
+}
+
+.asp-dialog form {
+	margin: 0;
 }
 
 /* ---------- Diff (what a fix will change) ---------- */
