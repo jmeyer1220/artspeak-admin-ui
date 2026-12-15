@@ -136,8 +136,12 @@
         </div>
       </details>
 
-      <section class="asp-section-preview" aria-labelledby="pv-secret">
-          <h2 id="pv-secret">Secrets and confirmations</h2>
+      <details class="asp-section" id="secrets" open>
+        <summary class="asp-section__head">
+          <span class="asp-section__chev" aria-hidden="true"></span>
+          <h2>Secrets and confirmations</h2>
+        </summary>
+        <div class="asp-section__body" style="padding-top: 18px;">
           <div class="asp-field">
             <label class="asp-field__label" for="pv-secret-input">API secret</label>
             <span class="asp-field__hint" id="pv-secret-hint">Saved secrets are never shown. Leave blank to keep.</span>
@@ -152,9 +156,10 @@
               <button class="asp-btn asp-btn--danger" type="button" command="close" commandfor="pv-dialog" value="confirm">Turn on cleanup</button>
             </div>
           </dialog>
-        </section>
+        </div>
+      </details>
 
-        <details class="asp-section" id="records" open>
+      <details class="asp-section" id="records" open>
         <summary class="asp-section__head">
           <span class="asp-section__chev" aria-hidden="true"></span>
           <h2>Records and progress</h2>
