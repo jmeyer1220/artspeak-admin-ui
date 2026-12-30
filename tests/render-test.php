@@ -71,5 +71,24 @@ ok( 'dialog: native dialog, labelled, danger', str_contains( $h, '<dialog class=
 $h = out( function () { Dialog::open( 'x', array( 'closedby' => 'bogus' ) ); Dialog::close(); } );
 ok( 'dialog: invalid closedby falls back', str_contains( $h, 'closedby="closerequest"' ) );
 
+foreach ( array( 'success' => 'warn', 'neutral' => 'asp-pill--neutral', 'warning' => 'info', 'error' => 'fix' ) as $tone => $class ) {
+	$h = out( fn() => \ArtSpeak\Framework\UI\Badge::render( array( 'label' => 'Status', 'tone' => $tone ) ) );
+	ok( 'badge: ' . $tone, $h === '<span class="asp-pill ' . $class . '">Status</span>' );
+}
+$h = out( fn() => \ArtSpeak\Framework\UI\Badge::render( array( 'label' => '<b>x</b>', 'tone' => '" onclick="x' ) ) );
+ok( 'badge: escaped label and neutral fallback', $h === '<span class="asp-pill asp-pill--neutral">&lt;b&gt;x&lt;/b&gt;</span>' );
+$h = out( fn() => \ArtSpeak\Framework\UI\Badge::render( array( 'label' => 'Off' ) ) );
+ok( 'badge: default is neutral', str_contains( $h, 'asp-pill--neutral' ) );
+
+$h = out( fn() => \ArtSpeak\Framework\UI\Link::render( array( 'label' => '<Settings>', 'href' => 'admin.php?page=x', 'aria' => 'Settings "x"' ) ) );
+ok( 'link: kit link with escaped label and aria', $h === '<a class="asp-link" href="admin.php?page=x" aria-label="Settings &quot;x&quot;">&lt;Settings&gt;</a>' );
+$h = out( fn() => \ArtSpeak\Framework\UI\Link::render( array( 'label' => 'Open', 'href' => 'admin.php' ) ) );
+ok( 'link: no aria attribute when omitted', $h === '<a class="asp-link" href="admin.php">Open</a>' );
+
+$h = out( function () { Table::actions_open(); Button::render( array( 'label' => 'Run', 'variant' => 'quiet', 'small' => true ) ); Table::actions_close(); } );
+ok( 'table: actions wrapper', str_starts_with( $h, '<div class="asp-table__actions">' ) && str_contains( $h, 'asp-btn--quiet asp-btn--small' ) && str_ends_with( $h, '</div>' ) );
+$css = (string) file_get_contents( __DIR__ . '/../assets/css/plugin-ui.css' );
+ok( 'css: neutral badge, anchor links and table actions styled', str_contains( $css, '.asp-pill--neutral {' ) && str_contains( $css, '.asp-app a.asp-link {' ) && str_contains( $css, '.asp-table__actions {' ) );
+
 echo "\n$pass passed, $fail failed\n";
 exit( $fail ? 1 : 0 );

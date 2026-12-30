@@ -49,6 +49,7 @@ Type: IBM Plex Sans (UI), Fraunces (display / italic rule lines), IBM Plex Mono 
 | Collapsible group | `.asp-section` |
 | Rule / setting row | `.asp-rule` + `.asp-rule__bar` + `.sev-fix` / `.sev-warn` / `.sev-info` |
 | Per-rule editor | `.asp-rule__edit` / `.asp-rule__fields` / `.asp-rule__actions` |
+| Status badge | `.asp-pill` via `Badge` |
 | Severity pill | `.asp-pill.fix` / `.warn` / `.info` / `.site` |
 | Toggle | `.asp-toggle` |
 | Lined textarea | `.asp-glossary` / `.asp-glossary--compact` | Compact is unlined (rule skip phrases) |
@@ -71,6 +72,12 @@ Type: IBM Plex Sans (UI), Fraunces (display / italic rule lines), IBM Plex Mono 
 | Confirmation | `Dialog` → native `<dialog class="asp-dialog">` (+ `.is-danger`), `.asp-dialog__title`, `.asp-dialog__actions` | Open with `Button` `command="show-modal" commandfor="id"`; autofocus the safe action; `plugin-ui.js` covers browsers without invoker commands |
 
 PHP helpers for the CSS-only pieces: `Button` (`.asp-btn` variants, `<a>` when `href` is set), `ChoiceField` (`.asp-choice`), `Table` (`.asp-table` with `.asp-empty` fallback), `Progress` (`.asp-progress`, indeterminate without a value), `Diff` (`.asp-diff`).
+
+Status and links (0.3.0):
+
+- `Badge`: `Badge::render()`. Takes `label` and `tone`: `success` (blue, for active), `neutral` (default, for disabled), `warning` (gold) or `error` (red). Always include a text label; color is not the only signal.
+- `Link`: `Link::render()`. Takes `label`, `href` and optional `aria`; renders an anchor with `.asp-link`.
+- `Table actions`: wrap buttons and links inside a cell with `Table::actions_open()` and `Table::actions_close()`. Forms inside the group have no margin.
 
 ## Not this kit
 

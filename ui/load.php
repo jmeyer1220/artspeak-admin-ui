@@ -1,6 +1,7 @@
 <?php
 /**
- * Load asp- UI components.
+ * Load asp- UI components safely (per-class guard so newer 0.2.0 components
+ * still load even if an older plugin already defined Panel/Section).
  *
  * @package ArtSpeak_Framework
  */
@@ -11,21 +12,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( class_exists( '\\ArtSpeak\\Framework\\UI\\Panel', false ) ) {
-	return;
+foreach (
+	array(
+		'Panel'       => 'Panel.php',
+		'Tab'         => 'Tab.php',
+		'Tabs'        => 'Tabs.php',
+		'Section'     => 'Section.php',
+		'FieldGroup'  => 'FieldGroup.php',
+		'SelectField' => 'SelectField.php',
+		'TextField'   => 'TextField.php',
+		'ToggleField' => 'ToggleField.php',
+		'ChoiceField' => 'ChoiceField.php',
+		'Button'      => 'Button.php',
+		'Table'       => 'Table.php',
+		'Progress'    => 'Progress.php',
+		'Diff'        => 'Diff.php',
+		'Badge'       => 'Badge.php',
+		'Link'        => 'Link.php',
+		'Dialog'      => 'Dialog.php',
+	) as $artspeak_ui_class => $artspeak_ui_file
+) {
+	if ( ! class_exists( '\\ArtSpeak\\Framework\\UI\\' . $artspeak_ui_class, false ) ) {
+		require_once __DIR__ . '/components/' . $artspeak_ui_file;
+	}
 }
-
-require_once __DIR__ . '/components/Panel.php';
-require_once __DIR__ . '/components/Tab.php';
-require_once __DIR__ . '/components/Tabs.php';
-require_once __DIR__ . '/components/Section.php';
-require_once __DIR__ . '/components/FieldGroup.php';
-require_once __DIR__ . '/components/SelectField.php';
-require_once __DIR__ . '/components/TextField.php';
-require_once __DIR__ . '/components/ToggleField.php';
-require_once __DIR__ . '/components/ChoiceField.php';
-require_once __DIR__ . '/components/Button.php';
-require_once __DIR__ . '/components/Table.php';
-require_once __DIR__ . '/components/Progress.php';
-require_once __DIR__ . '/components/Diff.php';
-require_once __DIR__ . '/components/Dialog.php';

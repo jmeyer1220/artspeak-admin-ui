@@ -483,6 +483,12 @@ body.asp-app .error {
 	color: var(--asp-gold-ink);
 }
 
+.asp-pill--neutral {
+	background: var(--asp-paper-raised);
+	color: var(--asp-muted);
+	box-shadow: inset 0 0 0 1px var(--asp-line-strong);
+}
+
 .asp-pill.site {
 	background: var(--asp-gold-wash);
 	color: var(--asp-gold-ink);
@@ -838,6 +844,15 @@ body.asp-app .error {
 	color: var(--asp-ink);
 }
 
+.asp-app a.asp-link {
+	color: var(--asp-muted);
+}
+
+.asp-app a.asp-link:is(:hover, :focus-visible) {
+	color: var(--asp-ink);
+	border-bottom-color: var(--asp-ink);
+}
+
 .asp-app a.asp-btn--danger,
 .asp-app a.asp-btn--danger:hover,
 .asp-app a.asp-btn--danger:focus {
@@ -971,6 +986,17 @@ body.asp-app .error {
 	font-family: "IBM Plex Mono", ui-monospace, monospace;
 	font-size: 11px;
 	color: var(--asp-muted);
+}
+
+.asp-table__actions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--asp-space-10);
+}
+
+.asp-table__actions form {
+	margin: 0;
 }
 
 .asp-table tbody tr:hover {
@@ -1193,4 +1219,11 @@ body.asp-app .acf-settings-wrap #publishing-action .button-primary:hover,
 body.asp-app .acf-settings-wrap #publishing-action .button-primary:focus {
 	background: var(--asp-ink-hover);
 	border-color: var(--asp-ink-hover);
+}
+
+@media (forced-colors: active) {
+	.asp-pill {
+		outline: 1px solid CanvasText;
+		outline-offset: -1px;
+	}
 }

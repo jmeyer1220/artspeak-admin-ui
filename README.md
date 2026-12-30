@@ -12,7 +12,7 @@ Open `assets/preview.html` in a browser to see every piece. Token and piece refe
 | `assets/js/plugin-ui.js` | Live filter for rule lists (`#asp-rules-filter`); fallback for `command`/`commandfor` on dialogs in browsers without invoker commands |
 | `assets/preview.html` | Static preview of all pieces |
 | `ui/load.php` | Requires every PHP component |
-| `ui/components/*.php` | `Button`, `ChoiceField`, `Dialog`, `Diff`, `Progress`, `Table`, `Panel`, `Tabs`, `Tab`, `Section`, `FieldGroup`, `SelectField`, `TextField`, `ToggleField` |
+| `ui/components/*.php` | `Button`, `ChoiceField`, `Dialog`, `Diff`, `Progress`, `Table`, `Badge`, `Link`, `Panel`, `Tabs`, `Tab`, `Section`, `FieldGroup`, `SelectField`, `TextField`, `ToggleField` |
 
 ## Use in a plugin
 

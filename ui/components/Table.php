@@ -57,4 +57,14 @@ final class Table {
 		}
 		echo '</tbody></table></div>';
 	}
+
+	/** Open a group of actions inside a table cell. */
+	public static function actions_open(): void {
+		echo '<div class="asp-table__actions">';
+	}
+
+	public static function actions_close(): void {
+		echo '</div>';
+	}
+
 }

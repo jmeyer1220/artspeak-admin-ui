@@ -2,6 +2,11 @@
 
 Shared ArtSpeak admin UI kit, vendored by ArtSpeak plugins. Components are in ui/; the version-aware loader is ui/register.php. See README.md and docs/plugin-ui.md. Tests: php tests/render-test.php and php tests/loader-test.php.
 
+## 0.3.0 (branch feat/status-badge, 2026-12-30)
+
+- Added generic `Badge` and `Link` components and `Table::actions_open()` / `Table::actions_close()`.
+- Brought upstream the per-class loader guards previously applied only to vendored copies, so newer components load when an older kit has already loaded some classes.
+
 ## Merge status (2026-12-29)
 
 - Merged `feat/versioned-loader` (0.2.0) into `main` in merge commit `5446ce9`, at Jonathan's request. Includes feat/secret-field-and-helpers.
