@@ -1149,3 +1149,48 @@ body.asp-app .error {
 		margin: 12px 20px 0;
 	}
 }
+
+/* ---------- ACF Pro Options Pages inside asp-app ---------- */
+
+body.asp-app .acf-settings-wrap {
+	margin: 0;
+	padding: 28px 40px 48px;
+	max-width: 1180px;
+}
+
+body.asp-app .acf-settings-wrap > h1 {
+	font-family: Fraunces, Georgia, serif;
+	font-weight: 500;
+	font-size: 28px;
+	line-height: 1.2;
+	letter-spacing: -0.015em;
+	color: var(--asp-ink);
+	margin: 0 0 20px;
+	padding: 0;
+}
+
+body.asp-app .acf-settings-wrap .postbox {
+	background: var(--asp-paper-raised);
+	border: 1px solid var(--asp-line);
+	border-radius: var(--asp-radius);
+	box-shadow: none;
+}
+
+body.asp-app .acf-settings-wrap .postbox-header {
+	border-bottom-color: var(--asp-line);
+}
+
+body.asp-app .acf-settings-wrap #publishing-action .button-primary {
+	background: var(--asp-ink);
+	border-color: var(--asp-ink);
+	color: var(--asp-paper-raised);
+	border-radius: var(--asp-radius);
+	text-shadow: none;
+	box-shadow: none;
+}
+
+body.asp-app .acf-settings-wrap #publishing-action .button-primary:hover,
+body.asp-app .acf-settings-wrap #publishing-action .button-primary:focus {
+	background: var(--asp-ink-hover);
+	border-color: var(--asp-ink-hover);
+}

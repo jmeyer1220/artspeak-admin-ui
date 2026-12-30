@@ -11,6 +11,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+if ( class_exists( '\\ArtSpeak\\Framework\\UI\\Panel', false ) ) {
+	return;
+}
+
 require_once __DIR__ . '/components/Panel.php';
 require_once __DIR__ . '/components/Tab.php';
 require_once __DIR__ . '/components/Tabs.php';

@@ -16,6 +16,20 @@ Open `assets/preview.html` in a browser to see every piece. Token and piece refe
 
 ## Use in a plugin
 
+Copy (vendor) this repo into your plugin, for example at `vendor/artspeak-admin-ui/`. Register it with the deferred version-aware loader so when multiple plugins bundle the kit, the newest version wins on `plugins_loaded` (priority 5) with no duplicate-class fatals:
+
+```php
+if ( is_admin() ) {
+	require_once plugin_dir_path( __FILE__ ) . 'vendor/artspeak-admin-ui/ui/register.php';
+	artspeak_admin_ui_register(
+		plugin_dir_path( __FILE__ ) . 'vendor/artspeak-admin-ui/',
+		plugin_dir_url( __FILE__ ) . 'vendor/artspeak-admin-ui/'
+	);
+}
+```
+
+### Direct load (legacy)
+
 Copy (vendor) this repo into your plugin, for example at `vendor/artspeak-admin-ui/`. Define the two constants the components use to find assets, then load and enqueue:
 
 ```php
