@@ -118,6 +118,31 @@ final class Panel {
 		}
 	}
 
+
+	/**
+	 * Standalone masthead for pages rendered by another engine (e.g. ACF Pro options pages).
+	 *
+	 * @param array<string, mixed> $args product, kicker, nav, current, nav_aria
+	 */
+	public static function masthead( array $args ): void {
+		$product = (string) ( $args['product'] ?? '' );
+		$kicker  = (string) ( $args['kicker'] ?? '' );
+		$nav     = isset( $args['nav'] ) && is_array( $args['nav'] ) ? $args['nav'] : array();
+		$current = (string) ( $args['current'] ?? '' );
+		$aria    = (string) ( $args['nav_aria'] ?? $product );
+
+		echo '<div class="asp-app asp-app--masthead-only">';
+		echo '<header class="asp-masthead">';
+		echo '<div class="asp-masthead__title">' . esc_html( $product );
+		if ( '' !== $kicker ) {
+			echo '<span>' . esc_html( $kicker ) . '</span>';
+		}
+		echo '</div>';
+		Tabs::render( $nav, $current, $aria );
+		echo '</header>';
+		echo '</div>';
+	}
+
 	public static function close(): void {
 		echo '</main></div></div>';
 	}

@@ -25,3 +25,36 @@
     });
   });
 })();
+
+// Invoker commands fallback (command / commandfor on <button>, Baseline only since Dec 2025).
+// Native support needs nothing; older browsers get show-modal, close and request-close for <dialog>.
+(function () {
+  if ("commandForElement" in HTMLButtonElement.prototype) {
+    return;
+  }
+  document.addEventListener("click", function (event) {
+    const button = event.target instanceof Element ? event.target.closest("button[commandfor][command]") : null;
+    if (!button) {
+      return;
+    }
+    const target = document.getElementById(button.getAttribute("commandfor") || "");
+    if (!(target instanceof HTMLDialogElement)) {
+      return;
+    }
+    const command = button.getAttribute("command");
+    if (command === "show-modal" && !target.open) {
+      event.preventDefault();
+      target.showModal();
+    } else if (command === "close" && target.open) {
+      event.preventDefault();
+      target.close(button.value || "");
+    } else if (command === "request-close" && target.open) {
+      event.preventDefault();
+      if (typeof target.requestClose === "function") {
+        target.requestClose(button.value || "");
+      } else if (target.dispatchEvent(new Event("cancel", { cancelable: true }))) {
+        target.close(button.value || "");
+      }
+    }
+  });
+})();
