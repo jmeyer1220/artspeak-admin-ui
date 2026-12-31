@@ -50,7 +50,7 @@ $h = out( fn() => ChoiceField::render( array( 'type' => 'radio', 'name' => 'r', 
 ok( 'choice: radio', str_contains( $h, 'type="radio"' ) && str_contains( $h, 'value="a"' ) );
 
 $h = out( fn() => Table::render( array( 'when' => 'When', 'n' => array( 'label' => 'Created', 'num' => true ), 'k' => array( 'label' => 'Trigger', 'mono' => true ) ), array( array( 'when' => '<now>', 'n' => 3, 'k' => 'webhook' ) ) ) );
-ok( 'table: header, num, mono, escaped', str_contains( $h, '<th scope="col" class="is-num">Created</th>' ) && str_contains( $h, '<td class="is-num">3</td>' ) && str_contains( $h, 'asp-table__mono' ) && str_contains( $h, '&lt;now&gt;' ) );
+ok( 'table: header, num, mono, escaped', str_contains( $h, '<th scope="col" class="is-num">Created</th>' ) && str_contains( $h, '<td class="is-num" data-label="Created">3</td>' ) && str_contains( $h, 'asp-table__mono' ) && str_contains( $h, '&lt;now&gt;' ) );
 $h = out( fn() => Table::render( array( 'a' => 'A' ), array(), 'No runs yet.' ) );
 ok( 'table: empty state', $h === '<p class="asp-empty">No runs yet.</p>' );
 

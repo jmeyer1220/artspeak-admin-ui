@@ -79,6 +79,10 @@ Status and links (0.3.0):
 - `Link`: `Link::render()`. Takes `label`, `href` and optional `aria`; renders an anchor with `.asp-link`.
 - `Table actions`: wrap buttons and links inside a cell with `Table::actions_open()` and `Table::actions_close()`. Forms inside the group have no margin.
 
+Stacked tables (0.3.2):
+
+- Table::render() adds asp-table--stack and a data-label on each cell. At 782px and below, each row becomes a block and each cell shows its column label, so wide tables stay readable without sideways scrolling.
+
 Inline notices (0.3.2):
 
 - Notice: Notice::render(). Takes text and tone: success, info (default), warning or error. Renders .asp-notice.asp-notice--{tone} with a left tick in the tone color. Errors use role="alert"; other tones use role="status". Use it for results shown inside a kit screen instead of hand-built notice markup.
