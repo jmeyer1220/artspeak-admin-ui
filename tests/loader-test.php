@@ -64,7 +64,7 @@ foreach ( $hooks['plugins_loaded'][5] as $cb ) {
 $assert( class_exists( '\\ArtSpeak\\Framework\\UI\\Panel', false ), 'Panel loaded from newest candidate' );
 $assert( ARTSPEAK_FRAMEWORK_PATH === rtrim( $root, '/' ) . '/', 'ARTSPEAK_FRAMEWORK_PATH points to newest candidate' );
 $assert( ARTSPEAK_FRAMEWORK_URL === 'https://example.test/new/', 'ARTSPEAK_FRAMEWORK_URL points to newest candidate' );
-$assert( artspeak_admin_ui_version() === '0.3.0', 'artspeak_admin_ui_version returns 0.3.0' );
+$assert( artspeak_admin_ui_version() === '0.3.1', 'artspeak_admin_ui_version returns 0.3.0' );
 $assert( isset( $hooks['admin_enqueue_scripts'][10] ) && count( $hooks['admin_enqueue_scripts'][10] ) === 1, 'enqueue hooked once' );
 $assert( isset( $hooks['admin_body_class'][10] ) && count( $hooks['admin_body_class'][10] ) === 1, 'body_class hooked once' );
 

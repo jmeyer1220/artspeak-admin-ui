@@ -1227,3 +1227,70 @@ body.asp-app .acf-settings-wrap #publishing-action .button-primary:focus {
 		outline-offset: -1px;
 	}
 }
+
+/* ---------- ACF fields inside kit sections (options screens rendered by the kit) ---------- */
+
+.asp-app .asp-acf-fields.acf-fields {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	border: 0;
+}
+
+.asp-app .asp-acf-fields > .acf-field {
+	width: 100%;
+	box-sizing: border-box;
+	border: 0;
+	padding: 10px 16px 14px 0;
+	min-width: 0;
+}
+
+/* Fields that share a row: stack label, help and input, and push the input to the bottom so inputs line up. */
+.asp-app .asp-acf-fields > .acf-field[data-width] {
+	display: flex;
+	flex-direction: column;
+}
+
+.asp-app .asp-acf-fields > .acf-field[data-width] > .acf-input {
+	margin-top: auto;
+}
+
+.asp-app .asp-acf-fields > .acf-field[hidden],
+.asp-app .asp-acf-fields > .acf-field.acf-hidden {
+	display: none;
+}
+
+.asp-app .asp-acf-fields .acf-label label {
+	font-weight: 600;
+	color: var(--asp-ink);
+}
+
+.asp-app .asp-acf-fields .acf-label .description {
+	color: var(--asp-ink-muted, inherit);
+}
+
+.asp-app .asp-acf-fields .acf-input input[type="text"],
+.asp-app .asp-acf-fields .acf-input input[type="url"],
+.asp-app .asp-acf-fields .acf-input input[type="email"],
+.asp-app .asp-acf-fields .acf-input input[type="number"],
+.asp-app .asp-acf-fields .acf-input textarea,
+.asp-app .asp-acf-fields .acf-input select {
+	max-width: 100%;
+	font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+	font-size: 13.5px;
+	color: var(--asp-ink);
+	background-color: var(--asp-paper-raised);
+	border: 1px solid var(--asp-line-control);
+	border-radius: var(--asp-radius);
+	box-shadow: none;
+}
+
+.asp-app .asp-acf-actions {
+	margin-top: 20px;
+}
+
+@media (max-width: 782px) {
+	.asp-app .asp-acf-fields > .acf-field[data-width] {
+		width: 100% !important;
+	}
+}
