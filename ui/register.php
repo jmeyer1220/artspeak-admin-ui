@@ -70,7 +70,7 @@ if ( ! function_exists( 'artspeak_admin_ui_register' ) ) {
 	 * Boot the highest-version registered candidate (or reuse an already-loaded copy).
 	 */
 	function artspeak_admin_ui_boot(): bool {
-		if ( class_exists( '\\ArtSpeak\\Framework\\UI\\Panel', false ) && class_exists( '\\ArtSpeak\\Framework\\UI\\Table', false ) && class_exists( '\\ArtSpeak\\Framework\\UI\\ChoiceField', false ) && class_exists( '\\ArtSpeak\\Framework\\UI\\Button', false ) && class_exists( '\\ArtSpeak\\Framework\\UI\\Badge', false ) && class_exists( '\\ArtSpeak\\Framework\\UI\\Link', false ) ) {
+		if ( class_exists( '\\ArtSpeak\\Framework\\UI\\Panel', false ) && class_exists( '\\ArtSpeak\\Framework\\UI\\Table', false ) && class_exists( '\\ArtSpeak\\Framework\\UI\\ChoiceField', false ) && class_exists( '\\ArtSpeak\\Framework\\UI\\Button', false ) && class_exists( '\\ArtSpeak\\Framework\\UI\\Badge', false ) && class_exists( '\\ArtSpeak\\Framework\\UI\\Link', false ) && class_exists( '\\ArtSpeak\\Framework\\UI\\Notice', false ) ) {
 			artspeak_admin_ui_hook_assets();
 			return true;
 		}

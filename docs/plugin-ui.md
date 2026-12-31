@@ -79,6 +79,10 @@ Status and links (0.3.0):
 - `Link`: `Link::render()`. Takes `label`, `href` and optional `aria`; renders an anchor with `.asp-link`.
 - `Table actions`: wrap buttons and links inside a cell with `Table::actions_open()` and `Table::actions_close()`. Forms inside the group have no margin.
 
+Inline notices (0.3.2):
+
+- Notice: Notice::render(). Takes text and tone: success, info (default), warning or error. Renders .asp-notice.asp-notice--{tone} with a left tick in the tone color. Errors use role="alert"; other tones use role="status". Use it for results shown inside a kit screen instead of hand-built notice markup.
+
 ACF fields inside kit sections (0.3.1):
 
 - Wrap `acf_render_fields()` in `<div class="acf-fields asp-acf-fields">...</div>`. Fields without an ACF width take the full row. Fields with an ACF width share a row, and their inputs align at the bottom regardless of how many lines of help text each field has. Below 782px those fields take the full width. Hidden ACF fields stay hidden.

@@ -1294,3 +1294,47 @@ body.asp-app .acf-settings-wrap #publishing-action .button-primary:focus {
 		width: 100% !important;
 	}
 }
+
+/* ---------- Inline notice (Notice) ---------- */
+
+.asp-notice {
+	position: relative;
+	background: var(--asp-paper-raised);
+	border: 1px solid var(--asp-line-strong);
+	border-radius: var(--asp-radius);
+	padding: 10px 14px 10px 18px;
+	margin: 0 0 var(--asp-space-28, 28px);
+	color: var(--asp-ink);
+}
+
+.asp-notice::before {
+	content: "";
+	position: absolute;
+	inset-block: 8px;
+	inset-inline-start: 0;
+	width: 3px;
+	border-radius: var(--asp-radius-tick);
+	background: var(--asp-line-strong);
+}
+
+.asp-notice p {
+	margin: 0;
+}
+
+.asp-notice--success::before {
+	background: var(--asp-blue);
+}
+
+.asp-notice--warning::before {
+	background: var(--asp-gold);
+}
+
+.asp-notice--error::before {
+	background: var(--asp-red);
+}
+
+@media (forced-colors: active) {
+	.asp-notice {
+		outline: 1px solid CanvasText;
+	}
+}

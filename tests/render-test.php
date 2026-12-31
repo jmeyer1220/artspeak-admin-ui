@@ -90,5 +90,16 @@ ok( 'table: actions wrapper', str_starts_with( $h, '<div class="asp-table__actio
 $css = (string) file_get_contents( __DIR__ . '/../assets/css/plugin-ui.css' );
 ok( 'css: neutral badge, anchor links and table actions styled', str_contains( $css, '.asp-pill--neutral {' ) && str_contains( $css, '.asp-app a.asp-link {' ) && str_contains( $css, '.asp-table__actions {' ) );
 
+use ArtSpeak\Framework\UI\Notice;
+$h = out( fn() => Notice::render( array( 'text' => 'Saved.', 'tone' => 'success' ) ) );
+ok( 'notice: success uses status role', $h === '<div class="asp-notice asp-notice--success" role="status"><p>Saved.</p></div>' );
+$h = out( fn() => Notice::render( array( 'text' => '<b>Bad</b>', 'tone' => 'error' ) ) );
+ok( 'notice: error uses alert role and escapes text', $h === '<div class="asp-notice asp-notice--error" role="alert"><p>&lt;b&gt;Bad&lt;/b&gt;</p></div>' );
+$h = out( fn() => Notice::render( array( 'text' => 'Hi', 'tone' => 'bogus' ) ) );
+ok( 'notice: unknown tone falls back to info', str_contains( $h, 'asp-notice--info' ) );
+$h = out( fn() => Notice::render( array( 'text' => '' ) ) );
+ok( 'notice: empty text prints nothing', '' === $h );
+ok( 'css: notice tones styled', str_contains( $css, '.asp-notice--error::before' ) && str_contains( $css, '.asp-notice--success::before' ) );
+
 echo "\n$pass passed, $fail failed\n";
 exit( $fail ? 1 : 0 );
