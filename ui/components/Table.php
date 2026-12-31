@@ -51,7 +51,7 @@ final class Table {
 				if ( ! empty( $col['mono'] ) ) {
 					$html = '<span class="asp-table__mono">' . $html . '</span>';
 				}
-				$label = is_array( $col ) ? (string) ( $col['label'] ?? '' ) : (string) $col;
+				$label = is_array( $columns[ $key ] ) ? (string) ( $columns[ $key ]['label'] ?? '' ) : (string) $columns[ $key ];
 				printf( '<td%s data-label="%s">%s</td>', ! empty( $col['num'] ) ? ' class="is-num"' : '', esc_attr( $label ), $html ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
 			}
 			echo '</tr>';
