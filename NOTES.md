@@ -2,6 +2,11 @@
 
 Shared ArtSpeak admin UI kit, vendored by ArtSpeak plugins. Components are in ui/; the version-aware loader is ui/register.php. See README.md and docs/plugin-ui.md. Tests: php tests/render-test.php and php tests/loader-test.php.
 
+## 0.3.2 (2026-12-31)
+
+- Added the generic Notice component and made Table rows stack with column labels on screens 782px wide or narrower.
+- Approved by Jonathan: feat/connector-components (73de35c) was merged into main at 6561eef and pushed. Tests: loader 11, partial loader 3, render 41; 55 passed, 0 failed. No tag, following the kit convention.
+
 ## 0.3.1 (branch feat/acf-settings-fields, 2026-12-31)
 
 - Added generic `.asp-acf-fields` and `.asp-acf-actions` styles for ACF fields rendered inside kit sections, including aligned inputs for fields that share a row.
