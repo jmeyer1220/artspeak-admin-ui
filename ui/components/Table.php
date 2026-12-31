@@ -28,7 +28,7 @@ final class Table {
 			echo '<p class="asp-empty">' . esc_html( $empty ) . '</p>';
 			return;
 		}
-		echo '<div class="asp-table-wrap"><table class="asp-table">';
+		echo '<div class="asp-table-wrap"><table class="asp-table asp-table--stack">';
 		if ( '' !== $caption ) {
 			echo '<caption class="screen-reader-text">' . esc_html( $caption ) . '</caption>';
 		}
@@ -51,7 +51,8 @@ final class Table {
 				if ( ! empty( $col['mono'] ) ) {
 					$html = '<span class="asp-table__mono">' . $html . '</span>';
 				}
-				printf( '<td%s>%s</td>', ! empty( $col['num'] ) ? ' class="is-num"' : '', $html ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
+				$label = is_array( $columns[ $key ] ) ? (string) ( $columns[ $key ]['label'] ?? '' ) : (string) $columns[ $key ];
+				printf( '<td%s data-label="%s">%s</td>', ! empty( $col['num'] ) ? ' class="is-num"' : '', esc_attr( $label ), $html ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
 			}
 			echo '</tr>';
 		}

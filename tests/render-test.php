@@ -50,7 +50,7 @@ $h = out( fn() => ChoiceField::render( array( 'type' => 'radio', 'name' => 'r', 
 ok( 'choice: radio', str_contains( $h, 'type="radio"' ) && str_contains( $h, 'value="a"' ) );
 
 $h = out( fn() => Table::render( array( 'when' => 'When', 'n' => array( 'label' => 'Created', 'num' => true ), 'k' => array( 'label' => 'Trigger', 'mono' => true ) ), array( array( 'when' => '<now>', 'n' => 3, 'k' => 'webhook' ) ) ) );
-ok( 'table: header, num, mono, escaped', str_contains( $h, '<th scope="col" class="is-num">Created</th>' ) && str_contains( $h, '<td class="is-num">3</td>' ) && str_contains( $h, 'asp-table__mono' ) && str_contains( $h, '&lt;now&gt;' ) );
+ok( 'table: header, num, mono, escaped', str_contains( $h, '<th scope="col" class="is-num">Created</th>' ) && str_contains( $h, '<td class="is-num" data-label="Created">3</td>' ) && str_contains( $h, 'asp-table__mono' ) && str_contains( $h, '&lt;now&gt;' ) );
 $h = out( fn() => Table::render( array( 'a' => 'A' ), array(), 'No runs yet.' ) );
 ok( 'table: empty state', $h === '<p class="asp-empty">No runs yet.</p>' );
 
@@ -89,6 +89,17 @@ $h = out( function () { Table::actions_open(); Button::render( array( 'label' =>
 ok( 'table: actions wrapper', str_starts_with( $h, '<div class="asp-table__actions">' ) && str_contains( $h, 'asp-btn--quiet asp-btn--small' ) && str_ends_with( $h, '</div>' ) );
 $css = (string) file_get_contents( __DIR__ . '/../assets/css/plugin-ui.css' );
 ok( 'css: neutral badge, anchor links and table actions styled', str_contains( $css, '.asp-pill--neutral {' ) && str_contains( $css, '.asp-app a.asp-link {' ) && str_contains( $css, '.asp-table__actions {' ) );
+
+use ArtSpeak\Framework\UI\Notice;
+$h = out( fn() => Notice::render( array( 'text' => 'Saved.', 'tone' => 'success' ) ) );
+ok( 'notice: success uses status role', $h === '<div class="asp-notice asp-notice--success" role="status"><p>Saved.</p></div>' );
+$h = out( fn() => Notice::render( array( 'text' => '<b>Bad</b>', 'tone' => 'error' ) ) );
+ok( 'notice: error uses alert role and escapes text', $h === '<div class="asp-notice asp-notice--error" role="alert"><p>&lt;b&gt;Bad&lt;/b&gt;</p></div>' );
+$h = out( fn() => Notice::render( array( 'text' => 'Hi', 'tone' => 'bogus' ) ) );
+ok( 'notice: unknown tone falls back to info', str_contains( $h, 'asp-notice--info' ) );
+$h = out( fn() => Notice::render( array( 'text' => '' ) ) );
+ok( 'notice: empty text prints nothing', '' === $h );
+ok( 'css: notice tones styled', str_contains( $css, '.asp-notice--error::before' ) && str_contains( $css, '.asp-notice--success::before' ) );
 
 echo "\n$pass passed, $fail failed\n";
 exit( $fail ? 1 : 0 );

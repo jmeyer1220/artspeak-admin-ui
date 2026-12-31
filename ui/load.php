@@ -29,6 +29,7 @@ foreach (
 		'Diff'        => 'Diff.php',
 		'Badge'       => 'Badge.php',
 		'Link'        => 'Link.php',
+		'Notice'      => 'Notice.php',
 		'Dialog'      => 'Dialog.php',
 	) as $artspeak_ui_class => $artspeak_ui_file
 ) {
