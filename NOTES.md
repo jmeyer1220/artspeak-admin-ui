@@ -20,5 +20,5 @@ Shared ArtSpeak admin UI kit, vendored by ArtSpeak plugins. Components are in ui
 
 ## Merge to GitHub main (0.3.1, 2026-12-31)
 
-- Jonathan approved merging at 12:31 PM CT on 2026-12-31. \`feat/acf-settings-fields\` (\`4341245\`, 0.3.1) was merged into GitHub \`main\` (\`180ca95\`) in merge commit \`293801c\`. The histories are unrelated because the local work started from \`84e4bf6\`, a rebuilt copy of \`180ca95\` with identical content. The merge keeps the approved 0.3.1 files.
+- Jonathan approved merging at 12:31 PM CT on 2026-12-31. `feat/acf-settings-fields` (`4341245`, 0.3.1) was merged into GitHub `main` (`180ca95`) in merge commit `293801c`. The histories are unrelated because the local work started from `84e4bf6`, a rebuilt copy of `180ca95` with identical content. The merge keeps the approved 0.3.1 files.
 - Tests: loader 11, partial loader 3, render 36; 50 passed, 0 failed. Kit version remains 0.3.1. No tag or release.
