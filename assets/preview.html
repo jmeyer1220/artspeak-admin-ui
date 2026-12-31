@@ -51,6 +51,9 @@
             <div class="asp-rule__bar">
               <div class="asp-rule__name">Mechanical fix<span class="asp-rule__desc">Safe to apply when site mode allows autofix.</span></div>
               <span class="asp-pill site">This site</span>
+              <span class="asp-pill warn">Active</span>
+              <span class="asp-pill asp-pill--neutral">Disabled</span>
+              <span class="asp-pill fix">Error</span>
               <span class="asp-pill fix">fix</span>
               <label class="asp-toggle">
                 <input class="asp-toggle__input" type="checkbox" checked>
@@ -133,6 +136,29 @@
           <label class="asp-choice is-danger"><input type="checkbox"><span class="asp-choice__text">I understand Replace overwrites rule edits that are not in this packet.</span></label>
           <label class="asp-choice"><input type="radio" name="how" checked><span class="asp-choice__text">Merge<span class="asp-choice__hint">Packet wins on shared rules.</span></span></label>
           <label class="asp-choice"><input type="radio" name="how"><span class="asp-choice__text">Replace<span class="asp-choice__hint">Replace all rule edits on this site.</span></span></label>
+        </div>
+      </details>
+
+      <details class="asp-section" id="secrets" open>
+        <summary class="asp-section__head">
+          <span class="asp-section__chev" aria-hidden="true"></span>
+          <h2>Secrets and confirmations</h2>
+        </summary>
+        <div class="asp-section__body" style="padding-top: 18px;">
+          <div class="asp-field">
+            <label class="asp-field__label" for="pv-secret-input">API secret</label>
+            <span class="asp-field__hint" id="pv-secret-hint">Saved secrets are never shown. Leave blank to keep.</span>
+            <input type="password" class="asp-secret" id="pv-secret-input" value="" autocomplete="new-password" spellcheck="false" placeholder="Saved. Leave blank to keep." aria-describedby="pv-secret-hint" data-saved="1">
+          </div>
+          <button class="asp-btn asp-btn--danger" type="button" command="show-modal" commandfor="pv-dialog">Turn on cleanup</button>
+          <dialog class="asp-dialog is-danger" id="pv-dialog" closedby="closerequest" aria-labelledby="pv-dialog-title">
+            <h2 class="asp-dialog__title" id="pv-dialog-title">Turn on cleanup?</h2>
+            <p>Posts that no longer exist in the source are moved to the trash. Nothing is deleted.</p>
+            <div class="asp-dialog__actions">
+              <button class="asp-btn asp-btn--quiet" type="button" command="close" commandfor="pv-dialog" autofocus>Cancel</button>
+              <button class="asp-btn asp-btn--danger" type="button" command="close" commandfor="pv-dialog" value="confirm">Turn on cleanup</button>
+            </div>
+          </dialog>
         </div>
       </details>
 

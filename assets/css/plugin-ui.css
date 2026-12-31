@@ -368,6 +368,9 @@ body.asp-app .error {
 }
 
 .asp-field input[type="text"],
+.asp-field input[type="password"],
+.asp-field input[type="url"],
+.asp-field input[type="email"],
 .asp-rule__fields > input[type="text"] {
 	width: 100%;
 	font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
@@ -389,6 +392,9 @@ body.asp-app .error {
 }
 
 .asp-field input[type="text"]:focus,
+.asp-field input[type="password"]:focus,
+.asp-field input[type="url"]:focus,
+.asp-field input[type="email"]:focus,
 .asp-rule__fields > input[type="text"]:focus {
 	border-color: var(--asp-ink);
 	outline: none;
@@ -475,6 +481,12 @@ body.asp-app .error {
 .asp-pill.info {
 	background: var(--asp-gold-wash);
 	color: var(--asp-gold-ink);
+}
+
+.asp-pill--neutral {
+	background: var(--asp-paper-raised);
+	color: var(--asp-muted);
+	box-shadow: inset 0 0 0 1px var(--asp-line-strong);
 }
 
 .asp-pill.site {
@@ -832,6 +844,15 @@ body.asp-app .error {
 	color: var(--asp-ink);
 }
 
+.asp-app a.asp-link {
+	color: var(--asp-muted);
+}
+
+.asp-app a.asp-link:is(:hover, :focus-visible) {
+	color: var(--asp-ink);
+	border-bottom-color: var(--asp-ink);
+}
+
 .asp-app a.asp-btn--danger,
 .asp-app a.asp-btn--danger:hover,
 .asp-app a.asp-btn--danger:focus {
@@ -967,6 +988,17 @@ body.asp-app .error {
 	color: var(--asp-muted);
 }
 
+.asp-table__actions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--asp-space-10);
+}
+
+.asp-table__actions form {
+	margin: 0;
+}
+
 .asp-table tbody tr:hover {
 	background: var(--asp-paper-raised);
 }
@@ -1016,6 +1048,61 @@ body.asp-app .error {
 
 .asp-progress__bar::-moz-progress-bar {
 	background: var(--asp-ink);
+}
+
+/* ---------- Secret (password) ---------- */
+
+.asp-field input.asp-secret {
+	font-family: "IBM Plex Mono", ui-monospace, monospace;
+	max-width: 420px;
+}
+
+.asp-field input.asp-secret[data-saved="1"]::placeholder {
+	color: var(--asp-muted);
+	font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+
+/* ---------- Dialog (native <dialog>, confirmations) ---------- */
+
+.asp-dialog {
+	max-width: min(480px, calc(100vw - var(--asp-space-32)));
+	padding: var(--asp-space-24) var(--asp-space-28);
+	color: var(--asp-ink);
+	background: var(--asp-paper-raised);
+	border: 1px solid var(--asp-line-strong);
+	border-radius: var(--asp-radius);
+	font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+	font-size: 13.5px;
+}
+
+.asp-dialog::backdrop {
+	background: rgba(33, 31, 28, 0.4);
+	overflow: hidden;
+	overscroll-behavior: contain;
+}
+
+.asp-dialog.is-danger {
+	border-top: 3px solid var(--asp-red);
+}
+
+.asp-dialog__title {
+	margin: 0 0 var(--asp-space-12);
+	font-family: Fraunces, Georgia, serif;
+	font-size: 19px;
+	font-weight: 500;
+	line-height: 1.3;
+}
+
+.asp-dialog__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: var(--asp-space-10);
+	margin-top: var(--asp-space-22);
+}
+
+.asp-dialog form {
+	margin: 0;
 }
 
 /* ---------- Diff (what a fix will change) ---------- */
@@ -1086,5 +1173,124 @@ body.asp-app .error {
 	body.asp-app .updated,
 	body.asp-app .error {
 		margin: 12px 20px 0;
+	}
+}
+
+/* ---------- ACF Pro Options Pages inside asp-app ---------- */
+
+body.asp-app .acf-settings-wrap {
+	margin: 0;
+	padding: 28px 40px 48px;
+	max-width: 1180px;
+}
+
+body.asp-app .acf-settings-wrap > h1 {
+	font-family: Fraunces, Georgia, serif;
+	font-weight: 500;
+	font-size: 28px;
+	line-height: 1.2;
+	letter-spacing: -0.015em;
+	color: var(--asp-ink);
+	margin: 0 0 20px;
+	padding: 0;
+}
+
+body.asp-app .acf-settings-wrap .postbox {
+	background: var(--asp-paper-raised);
+	border: 1px solid var(--asp-line);
+	border-radius: var(--asp-radius);
+	box-shadow: none;
+}
+
+body.asp-app .acf-settings-wrap .postbox-header {
+	border-bottom-color: var(--asp-line);
+}
+
+body.asp-app .acf-settings-wrap #publishing-action .button-primary {
+	background: var(--asp-ink);
+	border-color: var(--asp-ink);
+	color: var(--asp-paper-raised);
+	border-radius: var(--asp-radius);
+	text-shadow: none;
+	box-shadow: none;
+}
+
+body.asp-app .acf-settings-wrap #publishing-action .button-primary:hover,
+body.asp-app .acf-settings-wrap #publishing-action .button-primary:focus {
+	background: var(--asp-ink-hover);
+	border-color: var(--asp-ink-hover);
+}
+
+@media (forced-colors: active) {
+	.asp-pill {
+		outline: 1px solid CanvasText;
+		outline-offset: -1px;
+	}
+}
+
+/* ---------- ACF fields inside kit sections (options screens rendered by the kit) ---------- */
+
+.asp-app .asp-acf-fields.acf-fields {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	border: 0;
+}
+
+.asp-app .asp-acf-fields > .acf-field {
+	width: 100%;
+	box-sizing: border-box;
+	border: 0;
+	padding: 10px 16px 14px 0;
+	min-width: 0;
+}
+
+/* Fields that share a row: stack label, help and input, and push the input to the bottom so inputs line up. */
+.asp-app .asp-acf-fields > .acf-field[data-width] {
+	display: flex;
+	flex-direction: column;
+}
+
+.asp-app .asp-acf-fields > .acf-field[data-width] > .acf-input {
+	margin-top: auto;
+}
+
+.asp-app .asp-acf-fields > .acf-field[hidden],
+.asp-app .asp-acf-fields > .acf-field.acf-hidden {
+	display: none;
+}
+
+.asp-app .asp-acf-fields .acf-label label {
+	font-weight: 600;
+	color: var(--asp-ink);
+}
+
+.asp-app .asp-acf-fields .acf-label .description {
+	color: var(--asp-ink-muted, inherit);
+}
+
+.asp-app .asp-acf-fields .acf-input input[type="text"],
+.asp-app .asp-acf-fields .acf-input input[type="url"],
+.asp-app .asp-acf-fields .acf-input input[type="email"],
+.asp-app .asp-acf-fields .acf-input input[type="number"],
+.asp-app .asp-acf-fields .acf-input textarea,
+.asp-app .asp-acf-fields .acf-input select {
+	max-width: 100%;
+	font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+	font-size: 13.5px;
+	color: var(--asp-ink);
+	background-color: var(--asp-paper-raised);
+	border: 1px solid var(--asp-line-control);
+	border-radius: var(--asp-radius);
+	box-shadow: none;
+}
+
+.asp-app .asp-acf-actions {
+	margin-top: 20px;
+}
+
+@media (max-width: 782px) {
+	.asp-app .asp-acf-fields > .acf-field[data-width] {
+		width: 100% !important;
 	}
 }

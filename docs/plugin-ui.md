@@ -49,6 +49,7 @@ Type: IBM Plex Sans (UI), Fraunces (display / italic rule lines), IBM Plex Mono 
 | Collapsible group | `.asp-section` |
 | Rule / setting row | `.asp-rule` + `.asp-rule__bar` + `.sev-fix` / `.sev-warn` / `.sev-info` |
 | Per-rule editor | `.asp-rule__edit` / `.asp-rule__fields` / `.asp-rule__actions` |
+| Status badge | `.asp-pill` via `Badge` |
 | Severity pill | `.asp-pill.fix` / `.warn` / `.info` / `.site` |
 | Toggle | `.asp-toggle` |
 | Lined textarea | `.asp-glossary` / `.asp-glossary--compact` | Compact is unlined (rule skip phrases) |
@@ -67,6 +68,21 @@ Type: IBM Plex Sans (UI), Fraunces (display / italic rule lines), IBM Plex Mono 
 | Data table | `.asp-table-wrap` > `.asp-table`, `.is-num`, `.asp-table__mono` |
 | Long-running work | `.asp-progress` + native `<progress class="asp-progress__bar">` |
 | Fix preview | `.asp-diff` with `<del>`, `.asp-diff__arrow`, `<ins>` |
+| Secret (password) | `TextField` type `password` → `input.asp-secret` | Value never printed; `saved` sets the "leave blank to keep" placeholder; save with `TextField::keep_or_replace()` |
+| Confirmation | `Dialog` → native `<dialog class="asp-dialog">` (+ `.is-danger`), `.asp-dialog__title`, `.asp-dialog__actions` | Open with `Button` `command="show-modal" commandfor="id"`; autofocus the safe action; `plugin-ui.js` covers browsers without invoker commands |
+
+PHP helpers for the CSS-only pieces: `Button` (`.asp-btn` variants, `<a>` when `href` is set), `ChoiceField` (`.asp-choice`), `Table` (`.asp-table` with `.asp-empty` fallback), `Progress` (`.asp-progress`, indeterminate without a value), `Diff` (`.asp-diff`).
+
+Status and links (0.3.0):
+
+- `Badge`: `Badge::render()`. Takes `label` and `tone`: `success` (blue, for active), `neutral` (default, for disabled), `warning` (gold) or `error` (red). Always include a text label; color is not the only signal.
+- `Link`: `Link::render()`. Takes `label`, `href` and optional `aria`; renders an anchor with `.asp-link`.
+- `Table actions`: wrap buttons and links inside a cell with `Table::actions_open()` and `Table::actions_close()`. Forms inside the group have no margin.
+
+ACF fields inside kit sections (0.3.1):
+
+- Wrap `acf_render_fields()` in `<div class="acf-fields asp-acf-fields">...</div>`. Fields without an ACF width take the full row. Fields with an ACF width share a row, and their inputs align at the bottom regardless of how many lines of help text each field has. Below 782px those fields take the full width. Hidden ACF fields stay hidden.
+- Wrap the save button in `<div class="asp-actions asp-acf-actions">...</div>`.
 
 ## Not this kit
 
